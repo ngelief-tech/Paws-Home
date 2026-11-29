@@ -1,0 +1,139 @@
+================================================================
+PERSYARATAN CALON ADOPTER PAWHOME
+Sumber: Formulir pengajuan adopsi — index.html
+Dokumen ini hanya memuat pertanyaan yang ada pada formulir
+adopsi website PawHome. Tidak ada persyaratan tambahan.
+================================================================
+
+
+CATATAN PENTING
+---------------
+Semua poin di bawah diambil langsung dari formulir adopsi
+di website PawHome. Formulir wajib diisi lengkap dan jujur.
+
+PawHome tidak mencantumkan:
+  - Biaya adopsi
+  - Persyaratan dokumen fisik (KTP, dsb.)
+  - Kunjungan rumah
+  - Wawancara tatap muka
+  - Sertifikat atau izin khusus
+
+Jangan tambahkan persyaratan di atas jika tidak ada di
+formulir asli.
+
+
+================================================================
+KELOMPOK 1 — IDENTITAS PEMOHON
+================================================================
+
+1. Nama lengkap *
+   - Wajib diisi. Minimal 3 karakter.
+
+2. Usia *
+   - Wajib diisi.
+   - Minimal 18 tahun, maksimal 100 tahun.
+   - Calon adopter harus sudah dewasa.
+
+3. Email *
+   - Wajib diisi. Format email yang valid.
+
+4. Nomor WhatsApp *
+   - Wajib diisi. Format nomor telepon.
+
+5. Pekerjaan saat ini *
+   - Wajib diisi. Deskripsi pekerjaan pemohon.
+
+6. Siapa penanggung jawab utama hewan? *
+   - Wajib diisi.
+   - Menyebutkan nama dan hubungan dengan pemohon.
+
+
+================================================================
+KELOMPOK 2 — KEMAMPUAN FINANSIAL
+================================================================
+
+7. Penghasilan bulanan *
+   - Wajib dipilih salah satu dari pilihan berikut:
+       * Di bawah Rp2.000.000
+       * Rp2.000.000–Rp4.000.000
+       * Rp4.000.000–Rp6.000.000
+       * Di atas Rp6.000.000
+       * Tidak berpenghasilan tetap
+
+8. Rencana biaya makan, kebersihan, dan kesehatan hewan? *
+   - Wajib diisi. Jawaban isian bebas.
+   - Menjelaskan rencana perawatan dan anggaran.
+
+
+================================================================
+KELOMPOK 3 — KONDISI TEMPAT TINGGAL
+================================================================
+
+9. Alamat tempat tinggal *
+   - Wajib diisi. Menyebutkan kota dan alamat.
+
+10. Di mana hewan akan tinggal? *
+    - Wajib dipilih salah satu dari pilihan berikut:
+        * Rumah milik sendiri
+        * Rumah sewa/kontrak dengan izin
+        * Apartemen/kos dengan izin
+        * Lainnya
+
+
+================================================================
+KELOMPOK 4 — PERSETUJUAN KELUARGA
+================================================================
+
+11. Apakah seluruh anggota keluarga / penghuni rumah setuju
+    dengan adopsi? *
+    - Wajib dipilih salah satu dari pilihan berikut:
+        * Ya, seluruhnya setuju
+        * Belum seluruhnya setuju
+        * Saya tinggal sendiri
+
+
+================================================================
+KELOMPOK 5 — KESIAPAN WAKTU DAN PERAWATAN HARIAN
+================================================================
+
+12. Apakah kamu memiliki waktu untuk merawat hewan setiap
+    hari? *
+    - Wajib diisi. Jawaban isian bebas.
+    - Menjelaskan waktu yang dapat disediakan setiap hari.
+
+
+================================================================
+KELOMPOK 6 — MOTIVASI ADOPSI
+================================================================
+
+13. Mengapa kamu ingin mengadopsi hewan ini? *
+    - Wajib diisi. Jawaban isian bebas (minimal narasi singkat).
+    - Menceritakan alasan dan kesiapan pemohon.
+
+
+================================================================
+KELOMPOK 7 — PERNYATAAN KOMITMEN
+================================================================
+
+14. Pernyataan komitmen (kotak centang) *
+    - Wajib dicentang sebelum mengirim formulir.
+    - Teks pernyataan:
+      "Saya menyatakan informasi di atas benar dan bersedia
+       bertanggung jawab atas kesejahteraan hewan yang
+       diadopsi."
+
+
+================================================================
+CATATAN UNTUK ASISTEN AI
+================================================================
+Jika pengguna bertanya tentang persyaratan, sampaikan
+poin-poin di atas. Jangan menyebut persyaratan yang tidak
+ada di formulir, contohnya:
+  - Kepemilikan KTP atau dokumen identitas fisik
+  - Sertifikat atau pelatihan khusus
+  - Biaya pendaftaran atau administrasi
+  - Kunjungan rumah oleh pihak shelter
+  - Wawancara tatap muka
+
+Untuk pertanyaan tersebut, sampaikan bahwa informasinya
+belum tersedia di website PawHome.
