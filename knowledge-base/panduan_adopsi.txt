@@ -1,0 +1,144 @@
+================================================================
+PANDUAN ADOPSI PAWHOME
+Sumber: index.html, script.js, README.md
+Dokumen ini menjelaskan alur adopsi yang benar-benar tersedia
+di website PawHome.
+================================================================
+
+
+1. TENTANG PAWHOME
+------------------
+PawHome adalah website satu halaman untuk melihat katalog
+anjing dan kucing, membuka profil hewan, dan mengajukan
+formulir adopsi.
+
+PawHome hadir untuk membantu calon adopter mengenal hewan
+yang membutuhkan keluarga. Proses menemukan sahabat baru
+dirancang lebih mudah, informatif, dan bertanggung jawab.
+
+Tiga langkah utama adopsi di PawHome:
+  01. Kenali      — Pelajari profil dan karakter setiap hewan.
+  02. Ajukan      — Isi formulir pengajuan adopsi dengan lengkap.
+  03. Mulai bersama — Persiapkan rumah untuk sahabat barumu.
+
+
+2. CARA MENCARI HEWAN
+---------------------
+Bagian katalog ada di halaman utama, seksi "Temukan teman
+barumu."
+
+A. Kolom Pencarian
+   - Ketik di kolom "Cari nama hewan..."
+   - Pencarian bekerja berdasarkan nama, ras, karakter,
+     dan jenis hewan.
+   - Hasil diperbarui langsung saat kamu mengetik.
+
+B. Filter Kategori
+   - Klik tombol: Semua | Anjing | Kucing
+   - Filter dapat digunakan bersamaan dengan pencarian teks.
+
+Katalog hanya menampilkan hewan berstatus "Tersedia".
+
+
+3. CARA MELIHAT DETAIL HEWAN
+------------------------------
+Setiap kartu di katalog menampilkan: foto, nama, usia,
+karakter singkat, ras, gender, dan ukuran.
+
+Untuk informasi lengkap:
+  - Klik tombol "Lihat Detail" pada kartu hewan.
+  - Jendela detail terbuka dan menampilkan:
+      * Foto ukuran penuh
+      * Jenis dan status hewan
+      * Nama hewan
+      * Deskripsi lengkap
+      * Ras, usia, gender, ukuran
+      * Karakter
+      * Tombol "Ajukan Adopsi →"
+
+
+4. CARA MEMBUKA FORMULIR ADOPSI
+---------------------------------
+Ada dua cara:
+
+A. Dari kartu hewan di katalog:
+   Klik tombol "Ajukan Adopsi" pada kartu hewan.
+
+B. Dari halaman detail hewan:
+   Klik tombol "Ajukan Adopsi →" di dalam jendela detail.
+
+Formulir terbuka otomatis dengan nama hewan yang dipilih
+sudah terisi.
+
+
+5. TAHAPAN PENGISIAN FORMULIR ADOPSI
+--------------------------------------
+Semua pertanyaan di bawah wajib diisi.
+
+IDENTITAS PEMOHON
+  - Nama lengkap (minimal 3 karakter)
+  - Usia (minimal 18 tahun)
+  - Email
+  - Nomor WhatsApp
+
+KONDISI PEMOHON
+  - Pekerjaan saat ini
+  - Penghasilan bulanan
+    (pilihan: Di bawah Rp2.000.000 / Rp2.000.000–Rp4.000.000 /
+     Rp4.000.000–Rp6.000.000 / Di atas Rp6.000.000 /
+     Tidak berpenghasilan tetap)
+
+KONDISI TEMPAT TINGGAL
+  - Alamat tempat tinggal (kota dan alamat)
+  - Di mana hewan akan tinggal
+    (pilihan: Rumah milik sendiri / Rumah sewa/kontrak dengan
+     izin / Apartemen/kos dengan izin / Lainnya)
+
+TANGGUNG JAWAB DAN KELUARGA
+  - Siapa penanggung jawab utama hewan
+    (nama dan hubungan dengan pemohon)
+  - Apakah seluruh anggota keluarga/penghuni rumah setuju
+    (pilihan: Ya, seluruhnya setuju / Belum seluruhnya setuju /
+     Saya tinggal sendiri)
+
+KESIAPAN PERAWATAN
+  - Waktu yang tersedia untuk merawat hewan setiap hari
+    (jawaban isian bebas)
+  - Rencana biaya makan, kebersihan, dan kesehatan hewan
+    (jawaban isian bebas)
+
+MOTIVASI DAN KOMITMEN
+  - Mengapa ingin mengadopsi hewan ini
+    (ceritakan alasan dan kesiapan)
+  - Pernyataan komitmen (kotak centang wajib dicentang):
+    "Saya menyatakan informasi di atas benar dan bersedia
+     bertanggung jawab atas kesejahteraan hewan yang diadopsi."
+
+Setelah semua terisi, klik tombol "Kirim Pengajuan →".
+
+
+6. STATUS PENGAJUAN DAN RIWAYAT
+---------------------------------
+Setelah formulir berhasil dikirim:
+  - Pengajuan tersimpan di browser (localStorage).
+  - Status: "Sedang Diproses".
+  - Riwayat bisa dilihat di seksi "Riwayat Adopsi" pada
+    halaman utama, atau via tautan "Lihat Riwayat Adopsi"
+    yang muncul setelah pengajuan berhasil.
+
+Riwayat menampilkan: nama hewan, jenis, tanggal pengajuan,
+dan status.
+
+
+7. CATATAN PENTING
+-------------------
+- Formulir versi saat ini adalah simulasi. Data belum
+  dikirimkan ke pengelola shelter secara nyata.
+- Status "Sedang Diproses" bersifat lokal di browser dan
+  tidak berubah secara otomatis.
+- PawHome tidak menjamin pengajuan pasti diterima.
+- Satu hewan hanya dapat diajukan satu kali dari browser
+  yang sama.
+- Informasi biaya adopsi tidak dicantumkan di website PawHome.
+- Informasi alamat fisik shelter tidak dicantumkan di website
+  PawHome.
