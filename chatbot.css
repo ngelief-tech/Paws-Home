@@ -1,0 +1,581 @@
+/* ============================================================
+   PawsHome — Floating Chatbot Button
+   Hanya styling tombol FAB. Chat window belum aktif.
+   Tambahkan styling window saat integrasi Langflow siap.
+   ============================================================ */
+
+/* ── Variabel tema (mengikuti PawHome) ── */
+:root {
+  --cb-orange:      #c47d4d;
+  --cb-orange-dark: #a96338;
+  --cb-ink:         #29251f;
+  --cb-shadow-btn:  0 6px 24px rgba(196, 125, 77, 0.40);
+}
+
+/* ── Wrapper posisi fixed ── */
+.chatbot-fab-wrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* ── Tooltip ── */
+.chatbot-tooltip {
+  position: relative;
+  background: var(--cb-ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.chatbot-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 28px;
+  border: 6px solid transparent;
+  border-top-color: var(--cb-ink);
+  border-bottom: 0;
+}
+
+.chatbot-fab-wrap:hover .chatbot-tooltip,
+.chatbot-fab-wrap:focus-within .chatbot-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Floating Action Button (pill di desktop) ── */
+.chatbot-fab {
+  height: 54px;
+  border-radius: 999px;
+  padding: 0 20px 0 14px;
+  border: none;
+  background: linear-gradient(135deg, var(--cb-orange) 0%, var(--cb-orange-dark) 100%);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--cb-shadow-btn);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chatbot-fab:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 32px rgba(196, 125, 77, 0.55);
+}
+
+.chatbot-fab:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ── Pulse ring halus ── */
+.chatbot-fab::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 2px solid rgba(196, 125, 77, 0.38);
+  animation: cb-pulse 3s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cb-pulse {
+  0%   { transform: scale(1);    opacity: 0.9; }
+  65%  { transform: scale(1.18); opacity: 0;   }
+  100% { transform: scale(1.18); opacity: 0;   }
+}
+
+/* ── Area ikon di dalam FAB ── */
+.chatbot-fab-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+/* SVG message bubble */
+.cb-icon-msg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Paw kecil di sudut ikon */
+.cb-icon-paw {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  font-size: 11px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+}
+
+/* ── Label pill (desktop) ── */
+.chatbot-fab-label {
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  color: #fff;
+  display: block;
+}
+
+/* ── Responsive Mobile ── */
+@media (max-width: 480px) {
+  .chatbot-fab-wrap {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* Lingkaran murni di mobile, sembunyikan label */
+  .chatbot-fab {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .chatbot-fab-label {
+    display: none;
+  }
+
+  /* Tooltip tidak muncul di mobile */
+  .chatbot-tooltip {
+    display: none;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-fab::before         { animation: none; }
+  .chatbot-fab,
+  .chatbot-fab-icon,
+  .chatbot-fab-label,
+  .chatbot-tooltip             { transition: none !important; }
+}
+
+/* ============================================================
+   Chat Panel — muncul saat FAB diklik
+   ============================================================ */
+
+/* ── Panel wrapper ── */
+.cb-panel {
+  position: fixed;
+  bottom: 90px;        /* 24px + 54px FAB + 12px gap */
+  right: 24px;
+  z-index: 998;
+  width: 350px;
+  height: 500px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(60, 43, 28, 0.18),
+              0 4px 16px rgba(60, 43, 28, 0.10);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+
+  /* State tersembunyi */
+  opacity: 0;
+  transform: scale(0.88) translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.cb-panel--open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* ── FAB saat panel terbuka ── */
+.cb-fab--active {
+  padding: 0 !important;
+  width: 54px !important;
+  justify-content: center !important;
+}
+
+.cb-fab--active .chatbot-fab-label {
+  display: none !important;
+}
+
+.cb-fab--active::before {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+/* ── Header panel ── */
+.cb-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 14px 14px 16px;
+  background: linear-gradient(135deg, var(--cb-orange), var(--cb-orange-dark));
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cb-panel-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.22);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.cb-panel-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cb-panel-name {
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.cb-panel-sub {
+  font-size: 10px;
+  opacity: 0.85;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cb-online-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #7fe08a;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(127,224,138,0.3);
+}
+
+.cb-panel-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.cb-panel-close:hover {
+  background: rgba(255,255,255,0.32);
+}
+
+/* ── Area pesan (scrollable) ── */
+.cb-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+  min-height: 0;
+}
+
+.cb-messages::-webkit-scrollbar { width: 4px; }
+.cb-messages::-webkit-scrollbar-track { background: transparent; }
+.cb-messages::-webkit-scrollbar-thumb { background: #ece5dc; border-radius: 4px; }
+
+/* ── Bubble bot ── */
+.cb-row-bot {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cb-avatar-bot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f4e5d7;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.cb-bubble-bot {
+  max-width: 86%;
+  background: #f8f4ef;
+  color: #29251f;
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 13px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+/* ── Bubble user ── */
+.cb-bubble-user {
+  align-self: flex-end;
+  max-width: 82%;
+  background: linear-gradient(135deg, var(--cb-orange), var(--cb-orange-dark));
+  color: #fff;
+  border-radius: 14px 14px 4px 14px;
+  padding: 10px 13px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+/* ── Loading dots ── */
+.cb-loading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 16px;
+}
+
+.cb-loading span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c47d4d;
+  opacity: 0.4;
+  animation: cb-dot 1.2s ease-in-out infinite;
+}
+
+.cb-loading span:nth-child(2) { animation-delay: 0.2s; }
+.cb-loading span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes cb-dot {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40%            { transform: scale(1);   opacity: 1;   }
+}
+
+/* ── Quick questions ── */
+.cb-quick-wrap {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 4px 14px 10px;
+}
+
+.cb-quick-btn {
+  padding: 7px 11px;
+  border: 1.5px solid #ece5dc;
+  border-radius: 20px;
+  background: #fff;
+  color: #29251f;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.cb-quick-btn:hover {
+  background: #f4e5d7;
+  border-color: var(--cb-orange);
+  transform: translateY(-1px);
+}
+
+.cb-quick-btn:active { transform: translateY(0); }
+
+/* ── Input area ── */
+.cb-input-area {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid #ece5dc;
+  background: #fff;
+}
+
+.cb-input {
+  flex: 1;
+  border: 1.5px solid #ece5dc;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: #29251f;
+  background: #fdfaf7;
+  outline: none;
+  resize: none;
+  line-height: 1.5;
+  min-height: 38px;
+  max-height: 90px;
+  overflow-y: auto;
+  transition: border-color 0.2s;
+}
+
+.cb-input:focus { border-color: var(--cb-orange); background: #fff; }
+.cb-input::placeholder { color: #b0a89f; }
+.cb-input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Tombol kirim ── */
+.cb-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--cb-orange), var(--cb-orange-dark));
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(196,125,77,0.35);
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.cb-send-btn:hover  { transform: scale(1.08); box-shadow: 0 5px 14px rgba(196,125,77,0.45); }
+.cb-send-btn:active { transform: scale(0.95); }
+.cb-send-btn:disabled,
+.cb-send-btn--loading { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Ikon paper-plane via CSS mask */
+.cb-send-btn span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ── Responsive Mobile ── */
+@media (max-width: 480px) {
+  .cb-panel {
+    width: calc(100vw - 28px);
+    right: 14px;
+    bottom: 86px;
+    height: calc(100dvh - 108px);
+    max-height: 520px;
+    border-radius: 16px;
+  }
+
+  .cb-quick-btn {
+    font-size: 10.5px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cb-panel {
+    width: calc(100vw - 16px);
+    right: 8px;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .cb-panel            { transition: none !important; }
+  .cb-panel-close,
+  .cb-quick-btn        { transition: none !important; }
+}
+
+/* ============================================================
+   PawHome Chatbot — jawaban terformat, kartu hewan, dan loading
+   ============================================================ */
+.cb-md p { margin: 0 0 8px; }
+.cb-md p:last-child { margin-bottom: 0; }
+.cb-md strong { font-weight: 800; color: #28231e; }
+.cb-md h1, .cb-md h2, .cb-md h3 { margin: 10px 0 6px; line-height: 1.35; color: #29251f; }
+.cb-md h1 { font-size: 16px; }
+.cb-md h2 { font-size: 14px; }
+.cb-md h3 { font-size: 13px; }
+.cb-md ul, .cb-md ol { margin: 5px 0 8px; padding-left: 19px; }
+.cb-md li { margin: 3px 0; }
+.cb-md code { padding: 1px 4px; border-radius: 4px; background: #eee6de; font-size: .92em; }
+
+.cb-animal-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+.cb-animal-cards--single { grid-template-columns: minmax(0, 1fr); }
+.cb-cards-wrap { width: 100%; padding-left: 34px; }
+.cb-animal-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee4da;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(60, 43, 28, .06);
+}
+.cb-animal-img-wrap { position: relative; height: 112px; overflow: hidden; background: #f4e5d7; }
+.cb-animal-img-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cb-animal-badge {
+  position: absolute; left: 7px; bottom: 7px; padding: 3px 7px;
+  border-radius: 20px; background: rgba(255,255,255,.94); color: #65452f;
+  font-size: 9px; font-weight: 800;
+}
+.cb-animal-body { padding: 9px; }
+.cb-animal-name { margin-bottom: 4px; color: #29251f; font-size: 12px; font-weight: 800; }
+.cb-animal-meta { display: flex; flex-wrap: wrap; gap: 4px; color: #76695e; font-size: 9px; line-height: 1.4; }
+.cb-animal-meta span { padding: 2px 5px; border-radius: 5px; background: #f8f4ef; }
+.cb-animal-personality { min-height: 30px; margin: 6px 0; color: #5e554d; font-size: 10px; line-height: 1.45; }
+.cb-animal-btn {
+  width: 100%; padding: 7px 8px; border: 0; border-radius: 7px;
+  background: #c47d4d; color: #fff; font-family: inherit; font-size: 10px; font-weight: 700; cursor: pointer;
+}
+.cb-animal-btn:hover { background: #a96338; }
+
+.cb-loading-wrap { padding: 8px 11px; }
+.cb-loading-wrap .cb-loading { padding: 3px 2px 6px; }
+.cb-loading-status { color: #81766c; font-size: 10px; line-height: 1.4; }
+.cb-panel--minimized { height: 56px; }
+.cb-panel--minimized .cb-messages,
+.cb-panel--minimized .cb-quick-wrap,
+.cb-panel--minimized .cb-input-area { display: none; }
+
+@media (max-width: 480px) {
+  .cb-animal-img-wrap { height: 100px; }
+  .cb-cards-wrap { padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-loading span { animation: none; opacity: .8; }
+}
